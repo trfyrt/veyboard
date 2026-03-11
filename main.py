@@ -16,7 +16,12 @@ def load_boxes():
 class EfficientHandDetector:
     def __init__(self):
         self.mp_hands = mp.solutions.hands
-        self.hands = self.mp_hands.Hands(False, 2, 0.7, 0.6)
+        self.hands = self.mp_hands.Hands(
+            static_image_mode=False,
+            max_num_hands=2,
+            min_detection_confidence=0.7,
+            min_tracking_confidence=0.6
+        )
         self.tip_ids = [8, 12]
 
     def detect(self, frame):
